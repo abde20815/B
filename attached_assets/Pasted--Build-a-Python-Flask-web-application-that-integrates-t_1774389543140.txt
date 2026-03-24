@@ -1,0 +1,70 @@
+"Build a Python Flask web application that integrates the official google-generativeai SDK. The app will allow users to upload images of Moroccan ID cards and handwritten land registry receipts, and it will use the Google Gemini API (specifically the gemini-1.5-flash model) to extract and format the data. DO NOT use Tesseract or local OCR.
+
+Project Requirements:
+
+1. Frontend (HTML/CSS/JS):
+
+A clean, professional UI.
+
+An upload form accepting 1 or 2 images.
+
+A 'Process with Gemini API' button.
+
+A <textarea> to display the final formatted text.
+
+A 'Copy to Clipboard' button.
+
+A loading spinner while waiting for the API response.
+
+2. Backend (Python/Flask):
+
+Create an app route to handle the image uploads.
+
+Configure the google.generativeai client using an API key stored securely in Replit's environment variables (os.environ.get("GEMINI_API_KEY")).
+
+Convert the uploaded images into the correct format for the Gemini API.
+
+3. The Gemini API Prompt (Crucial Business Logic):
+When calling model.generate_content(), pass the images along with this exact text prompt to the Gemini model:
+
+'Analyze the provided Moroccan ID card and land registry receipt. Extract the following fields: NOM, NOM AR, PRENOM, PRENOM AR, NOM PERE, NOM PERE AR, NOM MERE, NOM MERE AR, CIN, TELEPHONE, ADRESSE, ADRESSE AR, DATE NAISSANCE. Always set NATIONALITE to Marocaine.
+
+CRITICAL RULES TO APPLY EXACTLY:
+Rule 1 (Individual Property): If there is one parcel and NO mention of "و من معه" (and his consorts) in the receipt, use the actual ID number from the ID card for the CIN field.
+Rule 2 (Shared Property / et Consort): Carefully read the handwritten receipt. If you find the Arabic phrase "و من معه" AND there are multiple parcel numbers (e.g., 266, 267):
+- Append " et Consort" to the French PRENOM.
+- Append " و من معه" to the Arabic PRENOM AR.
+- COMPLETELY IGNORE the real ID card number. Construct the CIN field by joining the parcel numbers like this: "CIN[Parcel1] .CIN[Parcel2]" (Example: CIN266 .CIN267).
+
+Format the final output EXACTLY like this plain text template, keeping the exact spacing and layout:
+NOM                    [Value]
+NOM AR                 [Value]
+PRENOM                 [Value]
+PRENOM AR              [Value]
+NOM PERE               [Value]
+NOM PERE AR            [Value]
+NOM MERE               [Value]
+NOM MERE AR            [Value]
+NOM CONJOINT
+
+NOM CONJOINT AR
+
+CIN                    [Value based on the rules]
+
+TELEPHONE              [Value]
+
+ADRESSE                [Value]
+
+ADRESSE AR             [Value]
+
+DATE NAISSANCE         [Value]
+
+SITUATION FAMILIALE
+
+NATIONALITE            Marocaine'*
+
+4. Deployment:
+
+Provide the complete app.py, templates/index.html, and requirements.txt (including google-generativeai, flask, pillow).
+
+Explain exactly how I should add my GEMINI_API_KEY to the Replit Secrets tool."

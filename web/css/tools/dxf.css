@@ -1,0 +1,4 @@
+.tool-shell[data-tool="dxf"] .workspace-card {
+    border-right: 3px solid var(--amber);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35), -3px 0 20px rgba(227,179,65,0.05), inset 0 1px 0 rgba(255,255,255,0.04);
+}

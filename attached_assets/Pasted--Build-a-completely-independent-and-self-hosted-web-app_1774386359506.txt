@@ -1,0 +1,66 @@
+"Build a completely independent and self-hosted web application that extracts information from Moroccan ID cards and land registry receipts. DO NOT use any external APIs like Google Gemini or OpenAI. The entire processing must happen locally on the server.
+
+Tech Stack:
+
+Backend: Python with Flask.
+
+OCR Engine: pytesseract (Tesseract OCR) configured for both Arabic and French (lang='ara+fra').
+
+Image Processing: OpenCV (cv2) and Pillow (PIL) to preprocess images (grayscale, thresholding, noise removal) to improve OCR accuracy on handwritten text.
+
+Frontend: Clean HTML/CSS/JS.
+
+Features:
+
+A file upload zone for 1 or 2 images.
+
+A 'Process Images locally' button.
+
+A <textarea> to display the formatted results and a 'Copy' button.
+
+Data Extraction & Business Logic (Python Backend):
+Write robust Python code using Regular Expressions (re module) to parse the OCR text output. You need to extract names, dates, address, phone numbers (e.g., 06...), and parcel numbers.
+
+CRITICAL HARDCODED LOGIC (Must be implemented in Python if/else statements):
+
+Default Rule: Extract the actual ID number (e.g., F367315) and assign it to the CIN variable.
+
+'et Consort' Rule: The Python code must search the extracted text for the exact Arabic phrase 'و من معه' or 'ومن معه'.
+
+IF this phrase is found AND parcel numbers are detected (e.g., 266, 267):
+
+Append ' et Consort' to the extracted French first name (PRENOM).
+
+Append ' و من معه' to the extracted Arabic first name (PRENOM AR).
+
+OVERRIDE THE CIN: Completely ignore the real ID card number. Construct a new CIN string by joining the detected parcel numbers with '.CIN' (Example output: CIN266 .CIN267).
+
+Output Formatting:
+The Python route must return a plain text string EXACTLY in this format, maintaining the exact spacing:
+NOM                    [Extracted Value]
+NOM AR                 [Extracted Value]
+PRENOM                 [Extracted Value]
+PRENOM AR              [Extracted Value]
+NOM PERE               [Extracted Value]
+NOM PERE AR            [Extracted Value]
+NOM MERE               [Extracted Value]
+NOM MERE AR            [Extracted Value]
+NOM CONJOINT
+
+NOM CONJOINT AR
+
+CIN                    [Computed Value based on rules]
+
+TELEPHONE              [Extracted Value]
+
+ADRESSE                [Extracted Value]
+
+ADRESSE AR             [Extracted Value]
+
+DATE NAISSANCE         [Extracted Value]
+
+SITUATION FAMILIALE
+
+NATIONALITE            Marocaine
+
+Please write the complete project files (app.py, templates/index.html, requirements.txt) and include instructions on how to install Tesseract-OCR on the Replit environment."

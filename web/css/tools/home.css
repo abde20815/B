@@ -1,0 +1,16 @@
+#homeSection .section-title {
+    text-align: right;
+    color: var(--text-primary);
+    font-size: 1.55rem;
+    font-weight: 900;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+}
+
+#homeSection .section-title::before {
+    display: none;
+}
+
+#homeSection .section-subtitle {
+    text-align: right;
+}

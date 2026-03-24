@@ -1,0 +1,53 @@
+"Build a highly accurate, entirely offline web application to extract data from Moroccan ID cards and handwritten land registry receipts. DO NOT use external APIs. Everything must run locally.
+
+Tech Stack & Libraries:
+
+Backend: Python (Flask).
+
+Image Processing: OpenCV (cv2) and numpy - THIS IS THE MOST CRITICAL PART.
+
+OCR Engine: pytesseract (Tesseract) with lang='ara+fra'.
+
+Phase 1: Advanced Image Preprocessing (Crucial for Handwriting)
+Before passing any image to Tesseract, you MUST write a Python function using OpenCV to clean the image:
+
+Convert to grayscale (cv2.cvtColor).
+
+Apply Adaptive Thresholding (cv2.adaptiveThreshold) to separate the blue/black ink from the white paper, dealing with shadows on the receipt.
+
+Apply a slight Gaussian Blur to smooth edges.
+
+Use Morphological operations (Dilation/Erosion) if necessary to make thin handwritten lines (like the numbers 266 or 267) thicker and more readable for the OCR.
+
+Phase 2: Text Extraction & Robust Regex
+Run pytesseract.image_to_string on the highly processed images.
+Write extremely robust Regular Expressions (re) to find:
+
+The ID number (e.g., F followed by 6 digits).
+
+The Arabic and French names.
+
+The parcel numbers (look for numbers isolated near words like 'قطعة' or 'N°').
+
+Phase 3: The 'et Consort' Business Logic (Fuzzy Matching)
+Since OCR on handwriting is never 100% perfect, do not look for the exact string 'و من معه'.
+Use Python's difflib or fuzzywuzzy library to do 'Fuzzy String Matching'.
+
+IF a phrase very similar to 'و من معه' (e.g., 80% similarity) is detected near the Arabic name, AND parcel numbers (e.g., 266, 267) are found:
+
+Add ' et Consort' to the French first name, and ' و من معه' to the Arabic first name.
+
+IGNORE the real ID card number completely.
+
+Create the CIN output strictly by joining the parcel numbers: 'CIN[Parcel1] .CIN[Parcel2]'.
+
+Phase 4: Output Format
+Return the formatted string exactly as specified previously, aligned with spaces:
+NOM                    [Value]
+NOM AR                 [Value]
+... [include all standard fields] ...
+CIN                    [Computed Value based on rules]
+... [include remaining fields] ...
+NATIONALITE            Marocaine
+
+Please write the app.py, the preprocessing functions, and the index.html file."

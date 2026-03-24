@@ -1,0 +1,43 @@
+.tool-shell[data-tool="splitter"] .workspace-card {
+    border-right: 3px solid var(--pink);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35), -3px 0 20px rgba(244,114,182,0.05), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.splitter-pdf-select {
+    min-width: 280px;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-md);
+    color: var(--text-primary);
+    border-radius: var(--radius-lg);
+    padding: 8px 12px;
+}
+
+#splitOverlayHost {
+    position: absolute;
+    inset: 0;
+}
+
+.split-rect {
+    position: absolute;
+    border: 2px dashed #f59e0b;
+    background: rgba(245, 158, 11, 0.13);
+    border-radius: 8px;
+    cursor: move;
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45);
+}
+
+.split-rect span {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 800;
+    color: #111827;
+    background: #fbbf24;
+}

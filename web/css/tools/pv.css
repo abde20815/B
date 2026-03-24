@@ -1,0 +1,4 @@
+.tool-shell[data-tool="pv"] .workspace-card {
+    border-right: 3px solid var(--green);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35), -3px 0 20px rgba(52,208,88,0.05), inset 0 1px 0 rgba(255,255,255,0.04);
+}

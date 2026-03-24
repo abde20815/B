@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANCFCC PRO — منصة الإنهاء الطبوغرافي</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23070d18' stroke='%233b8ef3' stroke-width='1.5'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%2379b8ff' font-family='monospace' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/enhancements.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="text/javascript" src="/eel.js"></script>
+</head>
+<body>
+
+    <!-- ─── SPLASH SCREEN ─── -->
+    <div id="splashScreen">
+        <div class="auth-grid"></div>
+        <div class="splash-blob-1"></div>
+        <div class="splash-blob-2"></div>
+
+        <div class="splash-logo-wrap">
+
+            <!-- ══ PREMIUM EMBLEM ══ -->
+            <div class="splash-emblem-container" onclick="splashGoToLogin()" title="ابدأ">
+                <svg class="splash-emblem-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="seg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%"   stop-color="#38bdf8"/>
+                            <stop offset="55%"  stop-color="#818cf8"/>
+                            <stop offset="100%" stop-color="#a78bfa"/>
+                        </linearGradient>
+                        <linearGradient id="seg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%"   stop-color="#f0f9ff"/>
+                            <stop offset="100%" stop-color="#c4b5fd"/>
+                        </linearGradient>
+                        <radialGradient id="seg3" cx="50%" cy="35%" r="65%">
+                            <stop offset="0%"   stop-color="rgba(56,189,248,0.14)"/>
+                            <stop offset="100%" stop-color="rgba(139,92,246,0.03)"/>
+                        </radialGradient>
+                        <filter id="seGlow" x="-40%" y="-40%" width="180%" height="180%">
+                            <feGaussianBlur stdDeviation="10" result="b"/>
+                            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                        <filter id="seSoft" x="-15%" y="-15%" width="130%" height="130%">
+                            <feGaussianBlur stdDeviation="3.5" result="b"/>
+                            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                        <!-- Conic-style arc via mask -->
+                        <mask id="arcMask">
+                            <circle cx="130" cy="130" r="112" fill="white"/>
+                            <circle cx="130" cy="130" r="98"  fill="black"/>
+                        </mask>
+                    </defs>
+
+                    <!-- Outer dashed orbit -->
+                    <circle cx="130" cy="130" r="124"
+                            fill="none" stroke="url(#seg1)"
+                            stroke-width="0.8" stroke-dasharray="2 9"
+                            opacity="0.35"/>
+
+                    <!-- Main ring — thick gradient border -->
+                    <circle cx="130" cy="130" r="112"
+                            fill="url(#seg3)"
+                            stroke="url(#seg1)" stroke-width="2.2"
+                            filter="url(#seGlow)" opacity="0.9"/>
+
+                    <!-- Inner thin ring -->
+                    <circle cx="130" cy="130" r="94"
+                            fill="none"
+                            stroke="rgba(56,189,248,0.18)" stroke-width="1"/>
+
+                    <!-- 6 compass tick marks -->
+                    <g stroke="url(#seg1)" stroke-width="2" opacity="0.6" stroke-linecap="round">
+                        <line x1="130" y1="18"  x2="130" y2="36"/>
+                        <line x1="130" y1="224" x2="130" y2="242"/>
+                        <line x1="34"  y1="74"  x2="50"  y2="83"/>
+                        <line x1="210" y1="74"  x2="226" y2="83"/>
+                        <line x1="34"  y1="186" x2="50"  y2="177"/>
+                        <line x1="210" y1="186" x2="226" y2="177"/>
+                    </g>
+
+                    <!-- Compass dot accents -->
+                    <circle cx="130" cy="18"  r="3.5" fill="url(#seg1)" filter="url(#seGlow)"/>
+                    <circle cx="130" cy="242" r="3.5" fill="url(#seg1)" filter="url(#seGlow)"/>
+
+                    <!-- The D — bold, centered, premium gradient -->
+                    <text x="130" y="196"
+                          text-anchor="middle"
+                          font-family="'SF Pro Display','Helvetica Neue','Segoe UI',system-ui,sans-serif"
+                          font-size="158" font-weight="900"
+                          fill="url(#seg2)"
+                          filter="url(#seSoft)"
+                          direction="ltr">D</text>
+                </svg>
+
+                <!-- Rotating outer ring (CSS) -->
+                <div class="splash-orbit-ring"></div>
+            </div>
+
+            <!-- ══ WORDMARK ══ -->
+            <div class="splash-wordmark-block">
+                <div class="splash-wm-row">
+                    <span class="splash-wm-ife">IFE</span>
+                    <span class="splash-wm-sep"></span>
+                    <span class="splash-wm-dahby">DAHBY</span>
+                </div>
+                <div class="splash-wm-tagline">Professional Topographic Platform</div>
+            </div>
+
+            <!-- ══ BADGE ══ -->
+            <div class="splash-suite-badge">
+                <i class="fa-solid fa-ruler-combined"></i>
+                ANCFCC PRO Suite &nbsp;·&nbsp; v2.5
+            </div>
+
+        </div>
+
+        <button class="splash-start-btn" id="splashStartBtn" onclick="splashGoToLogin()">
+            <span class="splash-start-ripple"></span>
+            <i class="fa-solid fa-chevron-right"></i>
+            ابدأ
+        </button>
+        <div class="splash-version">© 2025 IFE DAHBY · ANCFCC PRO</div>
+    </div>
+
+    <!-- ─── LOGIN SCREEN ─── -->
+    <div id="loginScreen">
+        <div class="auth-grid"></div>
+        <div class="login-blob-1"></div>
+        <div class="login-blob-2"></div>
+
+        <div class="login-logo-area">
+            <div class="login-logo-row">
+                <!-- Mini circle emblem -->
+                <svg class="login-emblem-svg" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="leg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="100%" stop-color="#a78bfa"/>
+                        </linearGradient>
+                        <linearGradient id="leg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#e0f2fe"/>
+                            <stop offset="100%" stop-color="#c4b5fd"/>
+                        </linearGradient>
+                        <radialGradient id="leg3" cx="50%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="rgba(56,189,248,0.15)"/>
+                            <stop offset="100%" stop-color="rgba(139,92,246,0.04)"/>
+                        </radialGradient>
+                        <filter id="leGlow" x="-40%" y="-40%" width="180%" height="180%">
+                            <feGaussianBlur stdDeviation="3" result="b"/>
+                            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                    </defs>
+                    <circle cx="36" cy="36" r="33" fill="url(#leg3)"
+                            stroke="url(#leg1)" stroke-width="1.5"
+                            filter="url(#leGlow)"/>
+                    <circle cx="36" cy="36" r="26" fill="none"
+                            stroke="rgba(56,189,248,0.2)" stroke-width="0.8"/>
+                    <text x="36" y="53" text-anchor="middle"
+                          font-family="'SF Pro Display','Helvetica Neue','Segoe UI',system-ui,sans-serif"
+                          font-size="44" font-weight="900"
+                          fill="url(#leg2)" direction="ltr">D</text>
+                </svg>
+
+                <!-- Wordmark inline -->
+                <div class="login-logo-text">
+                    <div class="login-logo-brand">
+                        <span class="login-logo-ife">IFE</span>
+                        <span class="login-logo-dahby">DAHBY</span>
+                    </div>
+                    <div class="login-logo-sub">ANCFCC PRO Suite · منصة الإنهاء الطبوغرافي</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-card">
+            <div class="login-title">مرحباً بك</div>
+            <div class="login-subtitle">سجّل دخولك للوصول إلى منصة الإنهاء الطبوغرافي الاحترافية</div>
+
+            <div id="loginError" class="login-error">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span></span>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLoginSubmit(); return false;" autocomplete="on">
+                <div class="login-field">
+                    <label for="loginUsername">اسم المستخدم</label>
+                    <div class="login-input-wrap">
+                        <i class="fa-solid fa-user field-icon"></i>
+                        <input id="loginUsername" class="login-input" type="text"
+                               placeholder="أدخل اسم المستخدم" autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="login-field">
+                    <label for="loginPassword">كلمة المرور</label>
+                    <div class="login-input-wrap">
+                        <i class="fa-solid fa-lock field-icon"></i>
+                        <input id="loginPassword" class="login-input" type="password"
+                               placeholder="أدخل كلمة المرور" autocomplete="current-password">
+                        <button class="pwd-toggle" type="button" onclick="togglePasswordVisibility()" title="إظهار/إخفاء">
+                            <i class="fa-regular fa-eye" id="pwdToggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button id="loginSubmitBtn" class="login-btn" type="submit">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span class="btn-text">تسجيل الدخول</span>
+                </button>
+            </form>
+
+            <div class="login-divider"></div>
+
+            <button class="quick-login-btn" type="button" onclick="quickLogin()">
+                <i class="fa-solid fa-bolt"></i>
+                دخول سريع
+            </button>
+
+            <div class="login-footer-note">
+                المنصة متاحة للمهندسين المرخّصين فقط<br>
+                <strong>تواصل مع المشرف للحصول على صلاحية الوصول</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Progress Bar -->
+    <div id="topProgressBar"><div class="top-bar-fill"></div></div>
+
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+
+    <!-- Toast notifications -->
+    <div id="toastContainer"></div>
+
+    <!-- Scroll to top -->
+    <button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="العودة للأعلى">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <div id="waitingOverlay" class="waiting-overlay">
+        <div class="waiting-box">
+            <div class="waiting-spinner"></div>
+            <p>جاري فتح نافذة الاختيار...</p>
+            <p class="waiting-hint">انتظر - لا تضغط مرة أخرى</p>
+        </div>
+    </div>
+
+    <!-- ─── Keyboard Shortcuts Modal ─── -->
+    <div id="shortcutsModal">
+        <div class="shortcuts-panel">
+            <div class="shortcuts-header">
+                <h3><i class="fa-solid fa-keyboard" style="color:var(--accent-hover);margin-left:8px"></i> اختصارات لوحة المفاتيح</h3>
+                <button class="shortcuts-close" onclick="closeShortcutsModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="shortcut-list">
+                <div class="shortcut-row">
+                    <span class="shortcut-desc">إغلاق / العودة للوحة القيادة</span>
+                    <span class="shortcut-keys"><span class="kbd">Esc</span></span>
+                </div>
+                <div class="shortcut-row">
+                    <span class="shortcut-desc">مسح السجل</span>
+                    <span class="shortcut-keys"><span class="kbd">Ctrl</span><span class="kbd-plus">+</span><span class="kbd">L</span></span>
+                </div>
+                <div class="shortcut-row">
+                    <span class="shortcut-desc">العودة للوحة القيادة</span>
+                    <span class="shortcut-keys"><span class="kbd">Ctrl</span><span class="kbd-plus">+</span><span class="kbd">↖</span></span>
+                </div>
+                <div class="shortcut-row">
+                    <span class="shortcut-desc">عرض هذه النافذة</span>
+                    <span class="shortcut-keys"><span class="kbd">?</span></span>
+                </div>
+            </div>
+            <div style="margin-top:18px;text-align:center">
+                <button class="tool-btn small" onclick="closeShortcutsModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Coming Soon Modal ─── -->
+    <div id="comingSoonModal">
+        <div class="coming-soon-panel">
+            <div class="coming-soon-icon"><i class="fa-solid fa-rocket"></i></div>
+            <h3>أداة متقدمة قادمة</h3>
+            <span class="cs-name" id="csToolName">TOOL</span>
+            <p id="csToolDesc">هذه الأداة ستكون متاحة في الإصدار القادم.</p>
+            <div class="coming-soon-badge"><i class="fa-solid fa-code-branch"></i> قيد التطوير — v3.0</div>
+            <button class="tool-btn primary" onclick="closeComingSoonModal()"><i class="fa-solid fa-check"></i> حسناً، انتظر</button>
+        </div>
+    </div>
+
+    <header class="app-header">
+        <div class="logo" title="اضغط لعرض شعار IFE DAHBY">
+            <div class="logo-wrapper logo-svg-wrap">
+                <svg viewBox="0 0 148 36" xmlns="http://www.w3.org/2000/svg" class="logo-svg" direction="ltr">
+                    <defs>
+                        <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%"   stop-color="#38bdf8"/>
+                            <stop offset="55%"  stop-color="#818cf8"/>
+                            <stop offset="100%" stop-color="#a78bfa"/>
+                        </linearGradient>
+                        <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%"   stop-color="#f0f9ff"/>
+                            <stop offset="50%"  stop-color="#79b8ff"/>
+                            <stop offset="100%" stop-color="#c4b5fd"/>
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="1.4" result="b"/>
+                            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                        <filter id="softD">
+                            <feGaussianBlur stdDeviation="0.6" result="b"/>
+                            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                        <radialGradient id="lgFill" cx="50%" cy="35%" r="65%">
+                            <stop offset="0%"   stop-color="rgba(56,189,248,0.14)"/>
+                            <stop offset="100%" stop-color="rgba(139,92,246,0.03)"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- ── Circular emblem ── -->
+                    <!-- Outer dashed ring -->
+                    <circle cx="18" cy="18" r="16.5" fill="none"
+                            stroke="url(#lg1)" stroke-width="0.5"
+                            stroke-dasharray="1.5 5" opacity="0.4"/>
+                    <!-- Main ring -->
+                    <circle cx="18" cy="18" r="14.5" fill="url(#lgFill)"
+                            stroke="url(#lg1)" stroke-width="1.3"
+                            filter="url(#glow)" opacity="0.92"/>
+                    <!-- Inner thin ring -->
+                    <circle cx="18" cy="18" r="11" fill="none"
+                            stroke="rgba(56,189,248,0.18)" stroke-width="0.7"/>
+                    <!-- Compass ticks -->
+                    <g stroke="url(#lg1)" stroke-width="1" opacity="0.5" stroke-linecap="round">
+                        <line x1="18" y1="3"  x2="18" y2="6"/>
+                        <line x1="18" y1="30" x2="18" y2="33"/>
+                        <line x1="3"  y1="18" x2="6"  y2="18"/>
+                        <line x1="30" y1="18" x2="33" y2="18"/>
+                    </g>
+                    <!-- D monogram -->
+                    <text x="18" y="25" text-anchor="middle"
+                          font-family="'SF Pro Display','Helvetica Neue','Segoe UI',system-ui,sans-serif"
+                          font-size="20" font-weight="900"
+                          fill="url(#lg2)" filter="url(#softD)"
+                          direction="ltr">D</text>
+
+                    <!-- ── Wordmark ── -->
+                    <!-- IFE -->
+                    <text x="44" y="15"
+                          font-family="'SF Pro Display','Segoe UI',system-ui,sans-serif"
+                          font-size="7" font-weight="600"
+                          fill="rgba(56,189,248,0.85)" letter-spacing="4.5">IFE</text>
+                    <!-- Vertical separator -->
+                    <line x1="72" y1="7" x2="72" y2="29"
+                          stroke="rgba(100,140,200,0.35)" stroke-width="0.8"/>
+                    <!-- DAHBY -->
+                    <text x="78" y="26"
+                          font-family="'SF Pro Display','Segoe UI',system-ui,sans-serif"
+                          font-size="16" font-weight="900"
+                          fill="url(#lg2)" letter-spacing="1.5"
+                          direction="ltr">DAHBY</text>
+                </svg>
+            </div>
+            <span class="logo-text">ANCFCC PRO Suite</span>
+        </div>
+        <div id="toolBreadcrumb" class="tool-breadcrumb">
+            <span class="bc-home-link" onclick="backToHome()"><i class="fa-solid fa-house"></i> الرئيسية</span>
+            <span class="breadcrumb-sep">/</span>
+            <i class="fa-solid fa-layer-group"></i>
+            <span id="breadcrumbLabel">لوحة القيادة</span>
+        </div>
+        <div class="header-right">
+            <div id="userBadge" class="user-badge" style="display:none">
+                <i class="fa-solid fa-circle-user"></i>
+                <span id="userBadgeName"></span>
+                <button class="logout-btn" onclick="doLogout()" title="تسجيل الخروج">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </button>
+            </div>
+            <div id="connStatus" class="conn-status online">
+                <span class="conn-dot" id="connDot"></span>
+                <span class="conn-label" id="connLabel">متصل</span>
+            </div>
+            <nav>
+                <a href="#" id="nav-home" class="active" onclick="backToHome(); return false;">لوحة القيادة</a>
+                <a href="#" id="nav-kgo" onclick="openToolPage('tool-kgo'); return false;">KGO</a>
+                <a href="#" class="nav-soon" onclick="futureToolNotice('AUTOCAD'); return false;" title="قريباً">AUTOCAD <span class="nav-soon-badge">قريباً</span></a>
+                <a href="#" class="nav-soon" onclick="futureToolNotice('TBC'); return false;" title="قيد التطوير">TBC <span class="nav-soon-badge">v3</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero dashboard-home" id="dashboardHome">
+        <div class="hero-text">
+            <div class="glass-badge"><i class="fa-solid fa-ruler-combined"></i> منصة تشغيل هندسي متكاملة</div>
+            <h1 class="gradient-text">لوحة التحكم الطبوغرافية<br><span class="sub-title">Professional Workflow Automation</span></h1>
+            <p>منصة تشغيل احترافية لتدقيق ومعالجة ملفات التحديد: تنظيف، كشف النواقص، ختم ZN، تحويل المستندات، وتقسيم الخرائط ضمن تدفق عمل موحّد.</p>
+            <div class="path-box">
+                <button class="path-btn" onclick="pickProjectFolder()"><i class="fa-solid fa-folder-open"></i> تحديد مجلد المشروع</button>
+                <span id="projectPathHero">لا يوجد مسار محدد حاليا</span>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-num" id="statTools">7</span>
+                    <small>وحدات تشغيل</small>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-num" id="statBoards">1</span>
+                    <small>لوحة مركزية</small>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-num" id="stat247">24/7</span>
+                    <small>جاهزية العمل</small>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <button id="launchBtn" class="shimmer-btn" onclick="openSequentialModal()">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span class="text">تشغيل تسلسلي للأدوات</span>
+                </button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-core topo-core">
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2"></div>
+                <div class="ring ring-3"></div>
+                <i class="fa-solid fa-drafting-compass core-icon"></i>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section class="services" id="homeSection">
+        <h2 class="section-title">لوحة الأدوات الطبوغرافية</h2>
+        <p class="section-subtitle">اختَر الوحدة المناسبة حسب نوع المهمة، وشغّلها مباشرة من نفس الواجهة.</p>
+        <div class="cards-grid">
+            <div class="card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.4" data-tilt-max="15" data-tilt-speed="400"><div class="card-content"><div class="icon-wrapper cyan-glow"><i class="fa-solid fa-ruler-combined"></i></div><h3>نظام التدقيق الذكي</h3><p>تنظيف الملفات الدخيلة وفحص النواقص والتدقيق الشامل للمشروع.</p><button class="tool-btn primary" onclick="openToolPage('tool-main')"><i class="fa-solid fa-arrow-left"></i> الدخول</button></div></div>
+            <div class="card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.4" data-tilt-max="15" data-tilt-speed="400"><div class="card-content"><div class="icon-wrapper purple-glow"><i class="fa-solid fa-stamp"></i></div><h3>وحدة المصادقة ZN</h3><p>معاينة PDF واختيار موضع الختم تفاعلياً بدقة عالية.</p><button class="tool-btn primary" onclick="openToolPage('tool-stamper')"><i class="fa-solid fa-arrow-left"></i> الدخول</button></div></div>
+            <div class="card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.4" data-tilt-max="15" data-tilt-speed="400"><div class="card-content"><div class="icon-wrapper green-glow"><i class="fa-solid fa-file-lines"></i></div><h3>المعالج PV</h3><p>تحويل ودمج وفرز محاضر التحديد بشكل تلقائي وذكي.</p><button class="tool-btn primary" onclick="openToolPage('tool-pv')"><i class="fa-solid fa-arrow-left"></i> الدخول</button></div></div>
+            <div class="card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.4" data-tilt-max="15" data-tilt-speed="400"><div class="card-content"><div class="icon-wrapper gold-glow"><i class="fa-solid fa-satellite-dish"></i></div><h3>KGO ToRinex</h3><p>تحويل ملفات GNSS الخام إلى RINEX عبر ToRinex4 تلقائياً.</p><button class="tool-btn primary" onclick="openToolPage('tool-kgo')"><i class="fa-solid fa-arrow-left"></i> الدخول</button></div></div>
+            <div class="card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.4" data-tilt-max="15" data-tilt-speed="400"><div class="card-content"><div class="icon-wrapper pink-glow"><i class="fa-solid fa-arrows-rotate"></i></div><h3>المحول الشامل</h3><p>تحويل Word وExcel إلى PDF بحجم الورق المطلوب.</p><button class="tool-btn primary" onclick="openToolPage('tool-converter')"><i class="fa-solid fa-arrow-left"></i> الدخول</button></div></div>
+            <div class="card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.4" data-tilt-max="15" data-tilt-speed="400"><div class="card-content"><div class="icon-wrapper purple-glow"><i class="fa-solid fa-scissors"></i></div><h3>مقص الخرائط</h3><p>تقطيع خرائط PDF إلى أجزاء شبكية جاهزة للطباعة.</p><button class="tool-btn primary" onclick="openToolPage('tool-splitter')"><i class="fa-solid fa-arrow-left"></i> الدخول</button></div></div>
+            <div class="card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.4" data-tilt-max="15" data-tilt-speed="400"><div class="card-content"><div class="icon-wrapper green-glow"><i class="fa-solid fa-drafting-compass"></i></div><h3>DXF / Acme CAD</h3><p>تشغيل محرك Acme CAD وعمليات التحويل الهندسي.</p><button class="tool-btn primary" onclick="openToolPage('tool-dxf')"><i class="fa-solid fa-arrow-left"></i> الدخول</button></div></div>
+            <div class="card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.4" data-tilt-max="15" data-tilt-speed="400"><div class="card-content"><div class="icon-wrapper cyan-glow"><i class="fa-solid fa-id-card"></i></div><h3>قارئ CIN / العقود</h3><p>استخراج بيانات بطاقة التعريف الوطنية وعقود الملكية محلياً بدون إنترنت.</p><button class="tool-btn primary" onclick="openToolPage('tool-ocr')"><i class="fa-solid fa-arrow-left"></i> الدخول</button></div></div>
+        </div>
+    </section>
+
+    <!-- Sequential Modal -->
+    <div id="sequentialModal" class="modal-overlay">
+        <div class="modal-content sequential-modal">
+            <h3><i class="fa-solid fa-list-check" style="color:var(--accent-hover);margin-left:8px"></i> تشغيل تسلسلي للأدوات</h3>
+            <p class="modal-desc">اضغط على كل أداة بالترتيب الذي تريده: أول ضغطة = رقم 1، ثاني ضغطة = رقم 2، وهكذا</p>
+            <div class="sequential-two-cols">
+                <div class="sequential-available">
+                    <h4>الأدوات المتاحة (اضغط للإضافة)</h4>
+                    <div id="sequentialAvailable" class="sequential-btns"></div>
+                </div>
+                <div class="sequential-ordered">
+                    <h4>الترتيب المحدد</h4>
+                    <div id="sequentialOrdered" class="sequential-ordered-list"></div>
+                    <button class="tool-btn small" onclick="clearSequentialOrder()"><i class="fa-solid fa-trash"></i> مسح الترتيب</button>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="tool-btn" onclick="closeSequentialModal()"><i class="fa-solid fa-xmark"></i> إلغاء</button>
+                <button class="tool-btn primary" onclick="runSequentialTools()"><i class="fa-solid fa-play"></i> تشغيل بالترتيب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stamp Preview Modal -->
+    <div id="stampPreviewModal" class="modal-overlay">
+        <div class="modal-content stamp-preview-modal">
+            <h3 id="stampModalTitle"><i class="fa-solid fa-stamp" style="color:var(--purple);margin-left:8px"></i> معاينة واختيار موضع الختم</h3>
+            <p id="stampModalSubtitle" class="stamp-preview-hint">الصفحة كاملة مصغّرة — اسحب صورة الختم للموضع، ثم ضبط العرض والارتفاع أدناه</p>
+            <div class="stamp-preview-area">
+                <div class="stamp-preview-viewport">
+                    <div id="stampPreviewContainer" class="stamp-preview-container">
+                        <div id="stampPreviewInner" class="stamp-preview-inner">
+                            <img id="stampPreviewImg" src="" alt="PDF">
+                            <div id="stampOverlay" class="stamp-overlay">
+                                <img id="stampOverlayImg" class="stamp-overlay-img" src="" alt="" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="stamp-size-inputs stamp-size-only">
+                <label>العرض (نقاط PDF) <input type="number" id="stampPreviewW" value="150" min="20" max="2000"></label>
+                <label>الارتفاع (نقاط PDF) <input type="number" id="stampPreviewH" value="80" min="20" max="2000"></label>
+                <div class="stamp-size-sliders">
+                    <label>تعديل عرض الختم (سريع) <input type="range" id="stampPreviewWRange" min="60" max="800" value="150"></label>
+                    <label>تعديل ارتفاع الختم (سريع) <input type="range" id="stampPreviewHRange" min="30" max="500" value="80"></label>
+                </div>
+            </div>
+            <div class="modal-actions stamp-modal-actions">
+                <button type="button" class="tool-btn" onclick="closeStampPreview()"><i class="fa-solid fa-xmark"></i> إلغاء</button>
+                <button type="button" class="tool-btn" id="stamp-btn-apply-only" onclick="applyStampPositionOnly()"><i class="fa-solid fa-map-pin"></i> تطبيق الموضع فقط</button>
+                <button type="button" class="tool-btn primary" id="stamp-btn-stamper-run" onclick="applyStampAndRunAll()"><i class="fa-solid fa-stamp"></i> مصادقة على الكل</button>
+                <button type="button" class="tool-btn primary" id="stamp-btn-missing-batch" style="display:none" onclick="applyMissingBatchStampFromModal()"><i class="fa-solid fa-stamp"></i> تنفيذ الختم الجماعي</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOOL PAGES ==================== -->
+
+    <!-- Audit Tool -->
+    <section class="tool-page tool-shell" id="tool-main" data-tool="audit">
+        <button class="back-btn" onclick="backToHome()"><i class="fa-solid fa-arrow-right"></i> رجوع إلى لوحة القيادة</button>
+        <h2 class="section-title">نظام التدقيق الذكي</h2>
+        <div class="workspace-card">
+            <div class="support-strip">
+                <button class="tool-btn" onclick="runSupport('backup_open')"><i class="fa-solid fa-clock-rotate-left"></i> النسخ الاحتياطية</button>
+                <button class="tool-btn" onclick="runSupport('undo')"><i class="fa-solid fa-rotate-left"></i> تراجع</button>
+                <button class="tool-btn" onclick="runSupport('redo')"><i class="fa-solid fa-rotate-right"></i> إعادة</button>
+            </div>
+            <div class="inline-fields">
+                <button class="tool-btn" onclick="pickProjectFolder()"><i class="fa-solid fa-folder-open"></i> تحديد مجلد المشروع</button>
+                <span id="projectPathText" class="inline-path">لا يوجد مسار محدد حاليا</span>
+            </div>
+            <div class="inline-fields">
+                <button class="tool-btn primary" onclick="runCoreTool('cleaning')"><i class="fa-solid fa-broom"></i> عزل وتطهير الملفات</button>
+                <button class="tool-btn primary" onclick="runCoreTool('missing_check')"><i class="fa-solid fa-magnifying-glass"></i> فحص النواقص</button>
+                <button class="tool-btn primary" onclick="runCoreTool('auto_validation')"><i class="fa-solid fa-bolt"></i> تدقيق شامل</button>
+            </div>
+            <hr class="tool-divider">
+            <div class="inline-fields">
+                <button class="tool-btn" onclick="pickToolFolder('zip', 'mainZipPath')"><i class="fa-solid fa-folder-open"></i> تحديد مجلد ZIP</button>
+                <span id="mainZipPath" class="inline-path">غير محدد</span>
+                <button class="tool-btn primary" onclick="runZipExportMain()"><i class="fa-solid fa-box-archive"></i> تصدير الحزم ZIP</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Missing Tool -->
+    <section class="tool-page tool-shell" id="tool-missing" data-tool="missing">
+        <button class="back-btn" onclick="backToMissingReport()"><i class="fa-solid fa-arrow-right"></i> رجوع للتدقيق</button>
+        <h2 class="section-title">تقرير النواقص</h2>
+        <div class="workspace-card">
+            <p class="missing-stamp-hint">اضغط <strong>ختم جماعي (ZN2)</strong> لفتح المعاينة أولاً؛ بعد ضبط الموضع والحجم اضغط <strong>تنفيذ الختم الجماعي</strong> داخل النافذة.</p>
+            <div class="missing-actions">
+                <button class="tool-btn primary" onclick="copyMissingNumbers()"><i class="fa-solid fa-clipboard-list"></i> نسخ أرقام الملفات الناقصة</button>
+                <button class="tool-btn primary" onclick="pickRecoveryFolder()"><i class="fa-solid fa-bolt"></i> استرداد من المخزن</button>
+                <button class="tool-btn primary" onclick="openStampPreviewFromMissing()"><i class="fa-solid fa-stamp"></i> ختم جماعي (ZN2)</button>
+            </div>
+            <div id="missingList" class="missing-list"></div>
+            <div id="singleView" class="single-view" style="display:none">
+                <h3 id="singleViewTitle"></h3>
+                <div id="singleMissingList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stamper Tool -->
+    <section class="tool-page tool-shell" id="tool-stamper" data-tool="stamper">
+        <button class="back-btn" onclick="backToHome()"><i class="fa-solid fa-arrow-right"></i> رجوع إلى لوحة القيادة</button>
+        <h2 class="section-title">وحدة المصادقة والختم (ZN)</h2>
+        <div class="workspace-card">
+            <div class="support-strip">
+                <button class="tool-btn" onclick="runSupport('backup_open')"><i class="fa-solid fa-clock-rotate-left"></i> النسخ الاحتياطية</button>
+                <button class="tool-btn" onclick="runSupport('undo')"><i class="fa-solid fa-rotate-left"></i> تراجع</button>
+                <button class="tool-btn" onclick="runSupport('redo')"><i class="fa-solid fa-rotate-right"></i> إعادة</button>
+            </div>
+            <div class="inline-fields">
+                <button class="tool-btn" onclick="pickToolFolder('stamper', 'stamperPath')"><i class="fa-solid fa-folder-open"></i> تحديد مجلد الوثائق</button>
+                <span id="stamperPath" class="inline-path">غير محدد</span>
+            </div>
+            <div id="stamperPreviewBlock" class="stamper-preview-block" style="display:none">
+                <hr class="tool-divider">
+                <h4>معاينة واختيار موضع الختم</h4>
+                <p class="stamper-preview-desc">اختر ملف PDF للمعاينة، حرّك الإطار للموضع المطلوب، حدد الحجم، ثم مصادقة على الكل</p>
+                <div class="inline-fields">
+                    <select id="stampPdfSelect" class="stamp-pdf-select"><option value="">-- اختر ملف PDF --</option></select>
+                    <button class="tool-btn" onclick="openStampPreviewFromFolder()"><i class="fa-solid fa-eye"></i> معاينة</button>
+                </div>
+                <p class="stamper-hint-mini">الموضع (X، Y) يُحدَّد من المعاينة بالسحب — أدناه حجم الختم فقط</p>
+                <input type="hidden" id="stampX" value="20">
+                <input type="hidden" id="stampY" value="20">
+                <div class="inline-fields">
+                    <label class="stamp-wh-label">عرض الختم W <input id="stampW" type="number" value="150" min="20"></label>
+                    <label class="stamp-wh-label">ارتفاع الختم H <input id="stampH" type="number" value="80" min="20"></label>
+                </div>
+                <div class="stamper-filter">
+                    <label>نطاق الختم:</label>
+                    <select id="stampFilterMode"><option value="zn_only">ZN فقط</option><option value="all_pdf">كل PDF</option></select>
+                </div>
+                <div class="stamper-actions">
+                    <button class="tool-btn primary" onclick="runAdvanced('stamper')"><i class="fa-solid fa-stamp"></i> مصادقة على الكل</button>
+                </div>
+            </div>
+            <div id="stamperNoFolder" class="stamper-no-folder"><p>حدد مجلد الوثائق أولاً لتفعيل المعاينة</p></div>
+        </div>
+    </section>
+
+    <!-- PV Tool -->
+    <section class="tool-page tool-shell" id="tool-pv" data-tool="pv">
+        <button class="back-btn" onclick="backToHome()"><i class="fa-solid fa-arrow-right"></i> رجوع إلى لوحة القيادة</button>
+        <h2 class="section-title">المعالج المتقدم لمحاضر التحديد (PV)</h2>
+        <div class="workspace-card">
+            <div class="support-strip">
+                <button class="tool-btn" onclick="runSupport('backup_open')"><i class="fa-solid fa-clock-rotate-left"></i> النسخ الاحتياطية</button>
+                <button class="tool-btn" onclick="runSupport('undo')"><i class="fa-solid fa-rotate-left"></i> تراجع</button>
+                <button class="tool-btn" onclick="runSupport('redo')"><i class="fa-solid fa-rotate-right"></i> إعادة</button>
+            </div>
+            <div class="inline-fields">
+                <button class="tool-btn" onclick="pickToolFolder('pv', 'pvPath')"><i class="fa-solid fa-folder-open"></i> تحديد مستودع PV</button>
+                <span id="pvPath" class="inline-path">غير محدد</span>
+            </div>
+            <button class="tool-btn primary" onclick="runAdvanced('pv')"><i class="fa-solid fa-rocket"></i> تشغيل PV Processor</button>
+        </div>
+    </section>
+
+    <!-- KGO Tool -->
+    <section class="tool-page tool-shell" id="tool-kgo" data-tool="kgo">
+        <button class="back-btn" onclick="backToHome()"><i class="fa-solid fa-arrow-right"></i> رجوع إلى لوحة القيادة</button>
+        <h2 class="section-title">KGO ToRinex Converter</h2>
+        <div class="workspace-card">
+            <div class="support-strip">
+                <button class="tool-btn" onclick="runSupport('backup_open')"><i class="fa-solid fa-clock-rotate-left"></i> النسخ الاحتياطية</button>
+                <button class="tool-btn" onclick="runSupport('undo')"><i class="fa-solid fa-rotate-left"></i> تراجع</button>
+                <button class="tool-btn" onclick="runSupport('redo')"><i class="fa-solid fa-rotate-right"></i> إعادة</button>
+            </div>
+            <div class="inline-fields">
+                <button class="tool-btn" onclick="pickToolFolder('kgo', 'kgoPath')"><i class="fa-solid fa-folder-open"></i> تحديد مجلد KGO</button>
+                <span id="kgoPath" class="inline-path">غير محدد</span>
+            </div>
+            <div class="inline-fields">
+                <label>مسار ToRinex4 EXE <input id="kgoExe" type="text" value="C:\\KolidaKGO\\KGO\\bin\\ToRinex4\\ToRinex4-64.exe" style="min-width:360px"></label>
+            </div>
+            <p class="stamper-hint-mini">سيتم إنشاء مجلد RINEX_CONVERTED داخل المجلد المحدد ومراقبة اكتمال التحويل تلقائياً.</p>
+            <button class="tool-btn primary" onclick="runAdvanced('kgo')"><i class="fa-solid fa-rocket"></i> تشغيل KGO ToRinex</button>
+        </div>
+    </section>
+
+    <!-- Converter Tool -->
+    <section class="tool-page tool-shell" id="tool-converter" data-tool="converter">
+        <button class="back-btn" onclick="backToHome()"><i class="fa-solid fa-arrow-right"></i> رجوع إلى لوحة القيادة</button>
+        <h2 class="section-title">المحول الشامل (Word / Excel)</h2>
+        <div class="workspace-card">
+            <div class="support-strip">
+                <button class="tool-btn" onclick="runSupport('backup_open')"><i class="fa-solid fa-clock-rotate-left"></i> النسخ الاحتياطية</button>
+                <button class="tool-btn" onclick="runSupport('undo')"><i class="fa-solid fa-rotate-left"></i> تراجع</button>
+                <button class="tool-btn" onclick="runSupport('redo')"><i class="fa-solid fa-rotate-right"></i> إعادة</button>
+            </div>
+            <div class="inline-fields">
+                <button class="tool-btn" onclick="pickToolFolder('converter', 'convPath')"><i class="fa-solid fa-folder-open"></i> تحديد مجلد التحويل</button>
+                <span id="convPath" class="inline-path">غير محدد</span>
+            </div>
+            <div class="inline-fields">
+                <label style="color:var(--text-secondary);font-size:13px;display:flex;align-items:center;gap:8px">
+                    <i class="fa-solid fa-file-pdf" style="color:var(--red)"></i> حجم الورق:
+                    <select id="paperSize"><option value="A4">A4</option><option value="A3">A3</option></select>
+                </label>
+            </div>
+            <button class="tool-btn primary" onclick="runAdvanced('converter')"><i class="fa-solid fa-arrows-rotate"></i> تشغيل Converter</button>
+        </div>
+    </section>
+
+    <!-- Splitter Tool -->
+    <section class="tool-page tool-shell" id="tool-splitter" data-tool="splitter">
+        <button class="back-btn" onclick="backToHome()"><i class="fa-solid fa-arrow-right"></i> رجوع إلى لوحة القيادة</button>
+        <h2 class="section-title">مقص الخرائط الذكي (Splitter)</h2>
+        <div class="workspace-card">
+            <div class="support-strip">
+                <button class="tool-btn" onclick="runSupport('backup_open')"><i class="fa-solid fa-clock-rotate-left"></i> النسخ الاحتياطية</button>
+                <button class="tool-btn" onclick="runSupport('undo')"><i class="fa-solid fa-rotate-left"></i> تراجع</button>
+                <button class="tool-btn" onclick="runSupport('redo')"><i class="fa-solid fa-rotate-right"></i> إعادة</button>
+            </div>
+            <div class="inline-fields">
+                <button class="tool-btn" onclick="pickSplitPdf('splitPath')"><i class="fa-solid fa-file-pdf"></i> تحديد ملف PDF</button>
+                <span id="splitPath" class="inline-path">غير محدد</span>
+            </div>
+            <div class="inline-fields">
+                <button class="tool-btn" onclick="loadSplitterPdfList()"><i class="fa-solid fa-folder-tree"></i> إظهار PDF من مجلد المشروع</button>
+                <select id="splitPdfSelect" class="splitter-pdf-select">
+                    <option value="">-- اختر ملف PDF من المجلد --</option>
+                </select>
+                <button class="tool-btn" onclick="selectSplitterPdfFromList()"><i class="fa-solid fa-check"></i> اعتماد الملف</button>
+                <button class="tool-btn" onclick="openSplitPreviewModal()"><i class="fa-solid fa-eye"></i> معاينة التقطيع</button>
+            </div>
+            <div class="inline-fields">
+                <label style="color:var(--text-secondary);font-size:13px;display:flex;align-items:center;gap:8px">
+                    <i class="fa-solid fa-table-cells" style="color:var(--cyan)"></i> نمط التقطيع:
+                    <select id="splitLayout">
+                        <option value="2x2">شبكة 2×2</option>
+                        <option value="4x1">4 صفوف عمودية</option>
+                        <option value="1x4">4 أعمدة أفقية</option>
+                    </select>
+                </label>
+            </div>
+            <button class="tool-btn primary" onclick="runAdvanced('splitter')"><i class="fa-solid fa-scissors"></i> تشغيل Splitter</button>
+        </div>
+    </section>
+
+    <div id="splitPreviewModal" class="modal-overlay">
+        <div class="modal-content stamp-preview-modal">
+            <h3><i class="fa-solid fa-scissors" style="color:var(--purple);margin-left:8px"></i> معاينة احترافية للتقطيع</h3>
+            <p class="stamp-preview-hint">اسحب كل مربع لتحديد مكان القطع بدقة. عند الحفظ سيتم اعتماد الإحداثيات في التنفيذ.</p>
+            <div class="stamp-preview-area">
+                <div class="stamp-preview-viewport">
+                    <div class="stamp-preview-container">
+                        <div id="splitPreviewInner" class="stamp-preview-inner">
+                            <img id="splitPreviewImg" src="" alt="PDF">
+                            <div id="splitOverlayHost"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="tool-btn" onclick="closeSplitPreviewModal()"><i class="fa-solid fa-xmark"></i> إلغاء</button>
+                <button class="tool-btn primary" onclick="applySplitPreviewAndRun()"><i class="fa-solid fa-scissors"></i> تطبيق وتنفيذ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DXF Tool -->
+    <section class="tool-page tool-shell" id="tool-dxf" data-tool="dxf">
+        <button class="back-btn" onclick="backToHome()"><i class="fa-solid fa-arrow-right"></i> رجوع إلى لوحة القيادة</button>
+        <h2 class="section-title">المحرك الهندسي لخرائط التحديد (DXF)</h2>
+        <div class="workspace-card">
+            <div class="support-strip">
+                <button class="tool-btn" onclick="runSupport('backup_open')"><i class="fa-solid fa-clock-rotate-left"></i> النسخ الاحتياطية</button>
+                <button class="tool-btn" onclick="runSupport('undo')"><i class="fa-solid fa-rotate-left"></i> تراجع</button>
+                <button class="tool-btn" onclick="runSupport('redo')"><i class="fa-solid fa-rotate-right"></i> إعادة</button>
+            </div>
+            <div class="inline-fields">
+                <button class="tool-btn" onclick="pickAcmeExe('acmePath')"><i class="fa-solid fa-gear"></i> تحديد مسار Acme CAD</button>
+                <span id="acmePath" class="inline-path">المسار الافتراضي</span>
+            </div>
+            <button class="tool-btn primary" onclick="runAdvanced('dxf')"><i class="fa-solid fa-drafting-compass"></i> فتح Acme CAD</button>
+            <hr class="tool-divider">
+            <div class="inline-fields">
+                <button class="tool-btn" onclick="pickToolFolder('zip', 'zipPath')"><i class="fa-solid fa-folder-open"></i> تحديد مجلد ZIP</button>
+                <span id="zipPath" class="inline-path">غير محدد</span>
+                <button class="tool-btn primary" onclick="runZipExport()"><i class="fa-solid fa-box-archive"></i> تصدير الحزم ZIP</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- OCR Tool — قارئ CIN / العقود -->
+    <section class="tool-page tool-shell" id="tool-ocr" data-tool="ocr">
+        <button class="back-btn" onclick="backToHome()"><i class="fa-solid fa-arrow-right"></i> رجوع إلى لوحة القيادة</button>
+        <h2 class="section-title"><i class="fa-solid fa-id-card" style="margin-left:10px;color:var(--accent)"></i> قارئ CIN / عقود الملكية</h2>
+        <p style="color:var(--text-secondary);margin-bottom:18px;font-size:0.93rem">استخراج البيانات محلياً بدون إنترنت — يدعم العربية والفرنسية</p>
+
+        <div class="workspace-card">
+
+            <!-- منطقة السحب والإفلات -->
+            <div id="ocrDropzone" class="ocr-dropzone" onclick="ocrPickFiles()">
+                <i class="fa-solid fa-cloud-arrow-up" style="font-size:2.2rem;color:var(--accent);margin-bottom:10px"></i>
+                <p style="margin:0;font-weight:600">اسحب الصور هنا أو اضغط للاختيار</p>
+                <small style="color:var(--text-secondary);margin-top:4px">يمكن إضافة عدد غير محدود من الصور — الوجهان ديال البطاقة + الوثائق الأخرى</small>
+            </div>
+
+            <!-- شبكة معاينة الصور الديناميكية -->
+            <div class="ocr-grid-header">
+                <span id="ocrImageCount" class="ocr-count-badge"></span>
+            </div>
+            <div id="ocrPreviewGrid" class="ocr-preview-grid"></div>
+
+            <hr class="tool-divider">
+
+            <!-- نوع الوثيقة + رقم القطعة -->
+            <div class="inline-fields" style="gap:12px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+                <label for="ocrDocType" style="font-size:0.9rem;color:var(--text-secondary);font-weight:600;white-space:nowrap">
+                    <i class="fa-solid fa-file-image" style="margin-left:5px;color:var(--accent)"></i>
+                    نوع الوثيقة:
+                </label>
+                <select id="ocrDocType" class="tool-select" style="min-width:180px">
+                    <option value="auto">🔍 تلقائي (بطاقة أو وصل)</option>
+                    <option value="id_card">🪪 بطاقة التعريف الوطنية (CIN)</option>
+                    <option value="receipt">✍️ وصل عقد الملكية (يدوي)</option>
+                </select>
+                <label for="ocrParcelInput" style="font-size:0.9rem;color:var(--text-secondary);font-weight:600;white-space:nowrap;margin-right:8px">
+                    <i class="fa-solid fa-hashtag" style="margin-left:5px;color:var(--accent)"></i>
+                    رقم القطعة (اختياري):
+                </label>
+                <input type="text" id="ocrParcelInput" class="tool-input" placeholder="مثال: 266" dir="ltr"
+                    style="max-width:120px" title="إذا تُرك فارغاً، سيُستخرج رقم القطعة تلقائياً من نتيجة OCR">
+            </div>
+
+            <!-- أزرار التحكم -->
+            <div class="inline-fields" style="gap:12px;flex-wrap:wrap;align-items:center">
+                <!-- محلي: Tesseract -->
+                <button class="tool-btn primary" id="ocrProcessBtn" onclick="ocrProcess()" title="معالجة محلية — لا تحتاج إنترنت">
+                    <i class="fa-solid fa-microchip"></i> Tesseract (محلي)
+                </button>
+                <!-- سحابي: Gemini -->
+                <button class="tool-btn ocr-gemini-btn" id="ocrGeminiBtn" onclick="ocrProcessGemini()" title="معالجة ذكية عبر Gemini AI — تحتاج إنترنت">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Gemini AI (أدق)
+                </button>
+                <button class="tool-btn" onclick="ocrClearAll()" style="margin-right:auto">
+                    <i class="fa-solid fa-trash"></i> مسح الكل
+                </button>
+            </div>
+
+            <hr class="tool-divider">
+
+            <!-- منطقة النتيجة -->
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-weight:600;color:var(--text-primary)">
+                    <i class="fa-solid fa-table-list" style="margin-left:6px;color:var(--accent)"></i>
+                    النتيجة المستخرجة
+                    <span id="ocrEngineLabel" style="font-size:0.75rem;font-weight:400;color:var(--text-secondary);margin-right:8px"></span>
+                </span>
+                <button class="tool-btn small" id="ocrCopyBtn" onclick="ocrCopyResult()">
+                    <i class="fa-solid fa-copy"></i> نسخ
+                </button>
+            </div>
+            <textarea id="ocrOutput" class="ocr-output-area" dir="ltr" placeholder="ستظهر البيانات هنا بعد المعالجة... (يمكنك التعديل مباشرة)"></textarea>
+
+            <!-- النص الخام من Tesseract (مخفي بالافتراضي) -->
+            <div id="ocrRawSection" style="margin-top:14px">
+                <button class="tool-btn small" id="ocrRawToggle" onclick="ocrToggleRaw()" style="opacity:0.7">
+                    <i class="fa-solid fa-eye-slash"></i> النص الخام من Tesseract
+                </button>
+                <div id="ocrRawWrap" style="display:none;margin-top:8px">
+                    <p style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:6px">
+                        <i class="fa-solid fa-circle-info"></i>
+                        هذا هو كل ما قرأه Tesseract من صورك — يمكنك نسخ البيانات يدوياً من هنا إذا لزم
+                    </p>
+                    <textarea id="ocrRawOutput" class="ocr-output-area" dir="ltr" readonly
+                        style="min-height:180px;font-size:0.78rem;opacity:0.75"
+                        placeholder="سيظهر هنا النص الخام بعد المعالجة..."></textarea>
+                </div>
+            </div>
+
+            <hr class="tool-divider">
+
+            <!-- زر حفظ في الأرشيف -->
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <button class="tool-btn archive-save-btn" id="archiveSaveBtn" onclick="archiveSave()">
+                    <i class="fa-solid fa-box-archive"></i> حفظ في الأرشيف (PDF)
+                </button>
+                <span id="archiveSaveStatus" style="font-size:0.85rem;color:var(--text-secondary)"></span>
+            </div>
+        </div>
+
+        <!-- ═══ قسم مخزن الملفات المؤرشفة ═══ -->
+        <div class="workspace-card archive-section" style="margin-top:24px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                <h3 style="margin:0;font-size:1rem;font-weight:700;color:var(--text-primary)">
+                    <i class="fa-solid fa-folder-open" style="margin-left:8px;color:var(--accent)"></i>
+                    مخزن الملفات المؤرشفة
+                </h3>
+                <button class="tool-btn small" onclick="archiveRefresh()" title="تحديث القائمة">
+                    <i class="fa-solid fa-rotate-right"></i> تحديث
+                </button>
+            </div>
+
+            <div id="archiveListWrap">
+                <p style="color:var(--text-secondary);font-size:0.88rem;text-align:center;padding:20px 0">
+                    <i class="fa-solid fa-spinner fa-spin"></i> جاري تحميل الملفات...
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Log Panel -->
+    <section class="log-section">
+        <div class="log-panel">
+            <div class="log-header">
+                <span class="log-title">سجل التقدم والأحداث</span>
+                <div class="log-actions">
+                    <button class="log-copy-btn" onclick="copyLogToClipboard()" title="نسخ السجل">
+                        <i class="fa-solid fa-copy"></i> نسخ
+                    </button>
+                    <button class="log-clear" onclick="clearLog()"><i class="fa-solid fa-trash"></i> مسح</button>
+                </div>
+            </div>
+            <div id="liveLog" class="live-log"></div>
+            <div class="status-bar">
+                <span class="status-label">الحالة:</span>
+                <span id="statusText">جاهز.</span>
+                <div id="sessionStats">
+                    <span class="session-divider"></span>
+                    <span class="session-stat"><i class="fa-solid fa-play-circle"></i> تشغيلات الجلسة: <span class="sval" id="ss-runs">0</span></span>
+                    <span class="session-stat"><i class="fa-solid fa-circle-check" style="color:var(--green)"></i> ناجح: <span class="sval ok" id="ss-ok">0</span></span>
+                    <span class="session-stat"><i class="fa-solid fa-circle-xmark" style="color:var(--red)"></i> خطأ: <span class="sval err" id="ss-errors">0</span></span>
+                    <span class="session-stat"><i class="fa-solid fa-clock"></i> الوقت: <span class="sval" id="ss-time">0 د</span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-left">
+            <strong>ANCFCC PRO Suite</strong>
+            <span class="footer-sep">•</span>
+            <span>منصة الإنهاء الطبوغرافي</span>
+            <span class="footer-badge"><i class="fa-solid fa-code-branch"></i> v2.1</span>
+        </div>
+        <div class="footer-right" style="display:flex;align-items:center;gap:16px">
+            <span class="shortcuts-hint" onclick="openShortcutsModal()">
+                <span class="kbd">?</span> اختصارات
+            </span>
+            <span>صُمِّمَت بـ <i class="fa-solid fa-heart"></i> من طرف <strong>DAHBY</strong></span>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/missing.js"></script>
+    <script src="js/stamper.js"></script>
+    <script src="js/splitter.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/sequential.js"></script>
+    <script src="js/ui-enhancements.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ocr.js"></script>
+    <script src="js/init.js"></script>
+</body>
+</html>
